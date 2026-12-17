@@ -1,58 +1,122 @@
 "use client"
 
+import { useEffect, useRef } from "react"
+import { ArrowUpRight, ArrowDown } from "lucide-react"
 import { SITE_CONFIG } from "@/lib/constants"
-import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/lib/language-context"
 
 export function HeroClient() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const bg = useRef<HTMLDivElement>(null)
+
+  // Gentle parallax on the background photo
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let frame = 0
+    const onScroll = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const y = Math.min(window.scrollY, window.innerHeight)
+        if (bg.current) bg.current.style.transform = `translate3d(0, ${y * 0.35}px, 0)`
+      })
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  const words = t("heroHeadline").split(" ")
+  const marqueeItems = [t("poolJacuzzi"), t("twoLevelApartment"), t("balconyPorch"), t("sportsTitle"), t("privacyTitle"), t("eventsTitle")]
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background with subtle texture */}
-      <div className="absolute inset-0 bg-gradient-to-br from-secondary via-background to-muted" />
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fillRule='evenodd'%3E%3Cg fill='%23000000' fillOpacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-        }}
-      />
+    <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-foreground text-white grain">
+      {/* Background photo */}
+      <div ref={bg} className="absolute inset-0 will-change-transform">
+        <img
+          src="/images/pool.jpg"
+          alt="Villa Maria Pia swimming pool surrounded by gardens and cypress trees"
+          className="ken-burns h-full w-full object-cover"
+          fetchPriority="high"
+        />
+      </div>
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/80" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
 
-      <div className="relative z-10 mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light tracking-tight text-foreground leading-tight text-balance animate-in fade-in slide-in-from-bottom-4 duration-700">
-          {t("heroHeadline")}
-        </h1>
-
-        <p className="mt-8 text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-4 duration-700 delay-150">
-          {t("heroSubheadline")}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-32 sm:px-8 sm:pb-32">
+        <p
+          className="word-rise inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.25em] backdrop-blur-md"
+          style={{ animationDelay: "200ms" }}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+          {t("heroEyebrow")}
         </p>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700 delay-300">
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-medium"
-          >
-            <a href={SITE_CONFIG.vikeyBookingUrl} target="_blank" rel="noopener noreferrer">
-              {t("bookYourStay")}
-            </a>
-          </Button>
+        {/* key forces the word animation to replay on language change */}
+        <h1
+          key={language}
+          className="mt-6 max-w-5xl text-[2.75rem] leading-[0.95] sm:text-7xl lg:text-[6.5rem] font-light tracking-tight text-balance"
+        >
+          {words.map((word, i) => (
+            <span key={i} className="inline-block overflow-hidden pb-2 align-bottom">
+              <span className="word-rise" style={{ animationDelay: `${350 + i * 70}ms` }}>
+                {word}&nbsp;
+              </span>
+            </span>
+          ))}
+        </h1>
 
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="border-foreground/20 hover:bg-foreground/5 px-8 py-6 text-base font-medium bg-transparent"
+        <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <p
+            className="word-rise max-w-xl text-base sm:text-lg leading-relaxed text-white/80"
+            style={{ animationDelay: `${450 + words.length * 70}ms` }}
           >
-            <a href="#events">{t("planAnEvent")}</a>
-          </Button>
+            {t("heroSubheadline")}
+          </p>
+
+          <div
+            className="word-rise flex flex-col gap-3 sm:flex-row"
+            style={{ animationDelay: `${600 + words.length * 70}ms` }}
+          >
+            <a
+              href={SITE_CONFIG.vikeyBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-14 items-center justify-center gap-2 rounded-full bg-white px-8 text-sm font-medium text-foreground transition-all hover:bg-accent hover:text-white"
+            >
+              {t("bookYourStay")}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+            <a
+              href="#events"
+              className="inline-flex h-14 items-center justify-center rounded-full border border-white/40 bg-white/10 px-8 text-sm font-medium backdrop-blur-md transition-colors hover:bg-white/20"
+            >
+              {t("planAnEvent")}
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-foreground/20 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-foreground/40 rounded-full mt-2" />
+      {/* Scroll cue */}
+      <a
+        href="#estate"
+        className="absolute bottom-20 right-6 z-10 hidden flex-col items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-white/70 sm:flex"
+      >
+        <span className="[writing-mode:vertical-rl]">{t("scrollDown")}</span>
+        <ArrowDown className="h-4 w-4 animate-bounce" />
+      </a>
+
+      {/* Feature marquee */}
+      <div className="marquee relative z-10 border-t border-white/15 bg-black/20 py-4 backdrop-blur-md">
+        <div className="marquee-track" style={{ ["--marquee-duration" as string]: "45s" }}>
+          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="flex items-center gap-8 pr-8 font-serif text-lg sm:text-xl italic text-white/85">
+              {item}
+              <span className="text-accent not-italic">✦</span>
+            </span>
+          ))}
         </div>
       </div>
     </section>

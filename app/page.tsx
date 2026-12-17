@@ -11,10 +11,13 @@ import { FaqSection } from "@/components/faq-section"
 import { PoliciesSection } from "@/components/policies-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
+import { ScrollProgress } from "@/components/motion/scroll-progress"
+import { WhatsAppFab } from "@/components/whatsapp-fab"
 
 export default function Home() {
   return (
     <main>
+      <ScrollProgress />
       <Navigation />
       <Hero />
       <EstateSection />
@@ -28,6 +31,7 @@ export default function Home() {
       <PoliciesSection />
       <ContactSection />
       <Footer />
+      <WhatsAppFab />
     </main>
   )
 }

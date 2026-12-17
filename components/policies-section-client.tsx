@@ -1,36 +1,37 @@
 "use client"
 
-import { SITE_CONFIG } from "@/lib/constants"
-import { CheckCircle } from "lucide-react"
+import { Ban, PartyPopper, Moon, Users, ShieldAlert, KeyRound } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import { SectionHeading } from "./motion/section-heading"
+import { Reveal } from "./motion/reveal"
 
 export function PoliciesSectionClient() {
   const { t } = useLanguage()
 
-  const policiesKeys = [
-    "noSmokingInside",
-    "noUnauthorizedParties",
-    "quietHours",
-    "maxOccupancy",
-    "guestResponsibility",
-    "accessAfterBooking",
+  const policies = [
+    { key: "noSmokingInside", Icon: Ban },
+    { key: "noUnauthorizedParties", Icon: PartyPopper },
+    { key: "quietHours", Icon: Moon },
+    { key: "maxOccupancy", Icon: Users },
+    { key: "guestResponsibility", Icon: ShieldAlert },
+    { key: "accessAfterBooking", Icon: KeyRound },
   ]
 
   return (
-    <section id="policies" className="py-24 sm:py-32 bg-secondary/30">
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-foreground">
-            {t("policiesTitle")}
-          </h2>
-        </div>
+    <section id="policies" className="py-24 sm:py-36 bg-secondary/60">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading eyebrow={t("policiesEyebrow")} title={t("policiesTitle")} />
 
-        <ul className="mt-16 space-y-4">
-          {policiesKeys.map((policyKey, index) => (
-            <li key={index} className="flex items-start gap-3">
-              <CheckCircle className="h-5 w-5 text-accent mt-0.5 flex-shrink-0" />
-              <span className="text-muted-foreground" dangerouslySetInnerHTML={{ __html: t(policyKey as any) }} />
-            </li>
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {policies.map(({ key, Icon }, index) => (
+            <Reveal as="li" key={key} delay={index * 70}>
+              <div className="group flex h-full items-start gap-4 rounded-2xl bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className="pt-2.5 text-muted-foreground" dangerouslySetInnerHTML={{ __html: t(key as any) }} />
+              </div>
+            </Reveal>
           ))}
         </ul>
       </div>

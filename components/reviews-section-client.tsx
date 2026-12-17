@@ -1,65 +1,58 @@
 "use client"
 
-import { SITE_CONFIG } from "@/lib/constants"
-import { Card, CardContent } from "@/components/ui/card"
-import { Star } from "lucide-react"
+import { Star, Quote } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import { SectionHeading } from "./motion/section-heading"
+import { Reveal } from "./motion/reveal"
 
 export function ReviewsSectionClient() {
   const { t } = useLanguage()
 
   const reviews = [
-    {
-      nameKey: "reviewMarcoName",
-      textKey: "reviewMarcoText",
-      rating: 5,
-    },
-    {
-      nameKey: "reviewSophieName",
-      textKey: "reviewSophieText",
-      rating: 5,
-    },
-    {
-      nameKey: "reviewFilippoName",
-      textKey: "reviewFilippoText",
-      rating: 5,
-    },
-    {
-      nameKey: "reviewCatherineName",
-      textKey: "reviewCatherineText",
-      rating: 5,
-    },
+    { nameKey: "reviewMarcoName", textKey: "reviewMarcoText", rating: 5 },
+    { nameKey: "reviewSophieName", textKey: "reviewSophieText", rating: 5 },
+    { nameKey: "reviewFilippoName", textKey: "reviewFilippoText", rating: 5 },
+    { nameKey: "reviewCatherineName", textKey: "reviewCatherineText", rating: 5 },
   ]
 
   return (
-    <section id="reviews" className="py-24 sm:py-32 bg-secondary/30">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-foreground">
-            {t("reviewsTitle")}
-          </h2>
-          <p className="mt-2 text-sm text-muted-foreground">{t("reviewsSubtitle")}</p>
-        </div>
+    <section id="reviews" className="overflow-hidden py-24 sm:py-36 bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <SectionHeading
+          eyebrow={t("reviewsEyebrow")}
+          title={t("reviewsTitle")}
+          description={t("reviewsSubtitle")}
+          tone="light"
+        />
+      </div>
 
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {reviews.map((review, index) => (
-            <Card
+      {/* Auto-scrolling testimonials (pause on hover) */}
+      <Reveal delay={150} className="marquee fade-x mt-14">
+        <div className="marquee-track gap-5 pl-5" style={{ ["--marquee-duration" as string]: "50s" }}>
+          {[...reviews, ...reviews].map((review, index) => (
+            <figure
               key={index}
-              className="bg-background border-0 shadow-sm hover:shadow-md transition-shadow duration-300"
+              className="relative w-[20rem] sm:w-[26rem] shrink-0 rounded-[2rem] border border-white/10 bg-white/[0.06] p-7 sm:p-8 backdrop-blur"
             >
-              <CardContent className="p-6">
-                <div className="flex gap-1 mb-4">
-                  {[...Array(review.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-accent text-accent" />
-                  ))}
-                </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">{`"${t(review.textKey as any)}"`}</p>
-                <p className="mt-4 text-sm font-medium text-foreground">— {t(review.nameKey as any)}</p>
-              </CardContent>
-            </Card>
+              <Quote className="absolute right-6 top-6 h-10 w-10 text-accent/40" />
+              <div className="flex gap-1">
+                {[...Array(review.rating)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 fill-accent text-accent" />
+                ))}
+              </div>
+              <blockquote className="mt-5 font-serif text-xl sm:text-2xl font-light leading-snug text-white/90">
+                {`"${t(review.textKey as any)}"`}
+              </blockquote>
+              <figcaption className="mt-6 flex items-center gap-3 text-sm text-white/70">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent font-medium text-white">
+                  {t(review.nameKey as any).charAt(0)}
+                </span>
+                {t(review.nameKey as any)}
+              </figcaption>
+            </figure>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }
