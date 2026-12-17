@@ -174,13 +174,15 @@ export function EventsSectionClient() {
                   </div>
                   <div className="min-w-0">
                     <p className="text-xs uppercase tracking-[0.15em] text-white/50">{t("callUs")}</p>
-                    <a href={`tel:${SITE_CONFIG.phone2}`} className="block text-lg font-medium hover:text-accent transition-colors">
-                      {SITE_CONFIG.phone2}
-                    </a>
-                    <p className="text-xs text-white/40">{t("orLabel")}</p>
                     <a href={`tel:${SITE_CONFIG.phone}`} className="block text-lg font-medium hover:text-accent transition-colors">
                       {SITE_CONFIG.phone}
                     </a>
+                    <p className="mt-1 text-xs text-white/50">
+                      {t("orLabel")}{" "}
+                      <a href={`tel:${SITE_CONFIG.phone2}`} className="hover:text-accent transition-colors">
+                        {SITE_CONFIG.phone2}
+                      </a>
+                    </p>
                   </div>
                 </div>
 

@@ -41,13 +41,15 @@ export function ContactSectionClient() {
             <div className="h-full rounded-3xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
               <Phone className="h-5 w-5 text-accent" />
               <p className="mt-4 text-xs uppercase tracking-[0.15em] text-white/50">{t("callUs")}</p>
-              <a href={`tel:${SITE_CONFIG.phone2}`} className="mt-1 block text-lg hover:text-accent transition-colors">
-                {SITE_CONFIG.phone2}
-              </a>
-              <span className="text-xs text-white/40">{t("orLabel")}</span>
-              <a href={`tel:${SITE_CONFIG.phone}`} className="block text-lg hover:text-accent transition-colors">
+              <a href={`tel:${SITE_CONFIG.phone}`} className="mt-1 block text-lg hover:text-accent transition-colors">
                 {SITE_CONFIG.phone}
               </a>
+              <p className="mt-1 text-xs text-white/50">
+                {t("orLabel")}{" "}
+                <a href={`tel:${SITE_CONFIG.phone2}`} className="hover:text-accent transition-colors">
+                  {SITE_CONFIG.phone2}
+                </a>
+              </p>
             </div>
           </Reveal>
 
