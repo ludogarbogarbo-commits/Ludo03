@@ -5,12 +5,12 @@ import type React from "react"
 import { useState } from "react"
 import { SITE_CONFIG } from "@/lib/constants"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Phone, Mail, MessageCircle, CheckCircle } from "lucide-react"
+import { Phone, Mail, MessageCircle, CheckCircle, ArrowRight, Clock } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import { Reveal } from "./motion/reveal"
 
 export function EventsSectionClient() {
   const { t } = useLanguage()
@@ -117,184 +117,194 @@ export function EventsSectionClient() {
     t("eventTypeDaytimeGatherings"),
   ]
 
-  return (
-    <section id="events" className="py-24 sm:py-32 bg-secondary/30">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-foreground">
-            {t("eventsTitle")}
-          </h2>
-          
-          {/* Events Hero Image */}
-          <div className="mt-6 mb-8 rounded-lg overflow-hidden shadow-lg">
-            <img 
-              src="/images/events-hero.jpg" 
-              alt="Events at Villa Maria Pia"
-              className="w-full h-80 object-cover"
-            />
-          </div>
-          
-          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">{t("eventsDescription")}</p>
+  const fieldClass =
+    "h-12 rounded-xl border-border/70 bg-secondary/40 px-4 text-base transition-colors focus-visible:border-primary focus-visible:bg-background focus-visible:ring-primary/20"
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+  return (
+    <section id="events" className="relative bg-foreground text-white">
+      {/* Immersive banner */}
+      <div className="relative overflow-hidden grain">
+        <img
+          src="/images/events-hero.jpg"
+          alt="Events at Villa Maria Pia"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/30 to-foreground" />
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-32 sm:px-8 sm:pb-24 sm:pt-44">
+          <Reveal>
+            <p className="inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-accent">
+              <span className="h-px w-8 bg-current" />
+              {t("eventsEyebrow")}
+            </p>
+          </Reveal>
+          <Reveal delay={80}>
+            <h2 className="mt-5 text-6xl sm:text-8xl lg:text-[9rem] font-light leading-[0.85] tracking-tight">
+              {t("eventsTitle")}
+            </h2>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80 text-pretty">
+              {t("eventsDescription")}
+            </p>
+          </Reveal>
+          <div className="mt-10 flex flex-wrap gap-3">
             {eventTypes.map((type, index) => (
-              <span
-                key={index}
-                className="px-4 py-2 text-sm font-medium text-foreground/80 bg-background rounded-full border border-border"
-              >
-                {type}
-              </span>
+              <Reveal key={index} delay={220 + index * 70}>
+                <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-5 py-2.5 text-sm backdrop-blur-md transition-colors hover:border-accent hover:bg-accent/20">
+                  {type}
+                </span>
+              </Reveal>
             ))}
           </div>
         </div>
+      </div>
 
-        <div className="mt-8 grid lg:grid-cols-2 gap-12">
+      <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 sm:pb-36">
+        <div className="grid gap-6 lg:grid-cols-12">
           {/* Contact Box */}
-          <Card className="bg-primary text-primary-foreground border-0">
-            <CardContent className="p-8 sm:p-10">
-              <h3 className="text-2xl font-light">{t("forEventInquiries")}</h3>
+          <Reveal className="lg:col-span-5">
+            <div className="flex h-full flex-col rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 sm:p-10 backdrop-blur">
+              <h3 className="text-3xl font-light">{t("forEventInquiries")}</h3>
 
-              <div className="mt-8 space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-foreground/10">
+              <div className="mt-8 space-y-3">
+                <div className="flex items-center gap-4 rounded-2xl bg-white/5 p-4">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10">
                     <Phone className="h-5 w-5" />
                   </div>
-                  <div>
-                    <p className="text-sm text-primary-foreground/70">{t("callUs")}</p>
-                    <a href={`tel:${SITE_CONFIG.phone2}`} className="text-lg font-medium hover:underline">
+                  <div className="min-w-0">
+                    <p className="text-xs uppercase tracking-[0.15em] text-white/50">{t("callUs")}</p>
+                    <a href={`tel:${SITE_CONFIG.phone2}`} className="block text-lg font-medium hover:text-accent transition-colors">
                       {SITE_CONFIG.phone2}
                     </a>
-                    <p className="text-xs text-primary-foreground/50">{t("orLabel")}</p>
-                    <a href={`tel:${SITE_CONFIG.phone}`} className="text-lg font-medium hover:underline">
+                    <p className="text-xs text-white/40">{t("orLabel")}</p>
+                    <a href={`tel:${SITE_CONFIG.phone}`} className="block text-lg font-medium hover:text-accent transition-colors">
                       {SITE_CONFIG.phone}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]/20">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 rounded-2xl bg-[#25D366]/10 p-4 transition-colors hover:bg-[#25D366]/20"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#25D366]/20">
                     <MessageCircle className="h-5 w-5 text-[#25D366]" />
                   </div>
-                  <div>
-                    <p className="text-sm text-primary-foreground/70">{t("contactViaWhatsApp")}</p>
-                    <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-lg font-medium hover:underline text-[#25D366]">
-                      WhatsApp
-                    </a>
+                  <div className="flex-1">
+                    <p className="text-xs uppercase tracking-[0.15em] text-white/50">{t("contactViaWhatsApp")}</p>
+                    <p className="text-lg font-medium text-[#25D366]">WhatsApp</p>
                   </div>
-                </div>
+                  <ArrowRight className="h-5 w-5 text-[#25D366] transition-transform group-hover:translate-x-1" />
+                </a>
 
-                <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-foreground/10">
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="group flex items-center gap-4 rounded-2xl bg-white/5 p-4 transition-colors hover:bg-white/10"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/10">
                     <Mail className="h-5 w-5" />
                   </div>
-                  <div>
-                    <p className="text-sm text-primary-foreground/70">{t("emailUs")}</p>
-                    <a href={`mailto:${SITE_CONFIG.email}`} className="text-lg font-medium hover:underline break-all">
-                      {SITE_CONFIG.email}
-                    </a>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs uppercase tracking-[0.15em] text-white/50">{t("emailUs")}</p>
+                    <p className="text-[15px] sm:text-lg font-medium break-all">{SITE_CONFIG.email}</p>
                   </div>
-                </div>
+                  <ArrowRight className="hidden sm:block h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" />
+                </a>
               </div>
 
-              <p className="mt-8 text-sm text-primary-foreground/70">{t("eventResponseTime")}</p>
+              <p className="mt-auto flex items-center gap-2 pt-8 text-sm text-white/60">
+                <Clock className="h-4 w-4 text-accent" />
+                {t("eventResponseTime")}
+              </p>
 
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <Button
-                  asChild
-                  variant="secondary"
-                  className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <a
+                  href={`tel:${SITE_CONFIG.phone}`}
+                  className="inline-flex h-12 sm:flex-1 items-center justify-center gap-2 rounded-full bg-white px-6 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-white"
                 >
-                  <a href={`tel:${SITE_CONFIG.phone}`}>
-                    <Phone className="mr-2 h-4 w-4" />
-                    {t("callNow")}
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="border-[#25D366] bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366]/20"
+                  <Phone className="h-4 w-4" />
+                  {t("callNow")}
+                </a>
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="inline-flex h-12 sm:flex-1 items-center justify-center gap-2 rounded-full border border-white/25 px-6 text-sm font-medium transition-colors hover:bg-white/10"
                 >
-                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    {t("messageViaWhatsApp")}
-                  </a>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
-                >
-                  <a href={`mailto:${SITE_CONFIG.email}`}>
-                    <Mail className="mr-2 h-4 w-4" />
-                    {t("sendEmail")}
-                  </a>
-                </Button>
+                  <Mail className="h-4 w-4" />
+                  {t("sendEmail")}
+                </a>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </Reveal>
 
-          {/* Inquiry Form */}
-          <Card className="bg-background border border-border">
-            <CardContent className="p-8 sm:p-10">
+          {/* Inquiry Form — submission logic, field names and the /api/inquiry endpoint are unchanged */}
+          <Reveal delay={120} className="lg:col-span-7">
+            <div className="h-full rounded-[2rem] bg-background p-5 text-foreground shadow-2xl shadow-black/30 sm:p-10">
               {isSubmitted ? (
-                <div className="flex flex-col items-center justify-center h-full min-h-[400px] text-center">
-                  <CheckCircle className="h-16 w-16 text-accent mb-6" />
-                  <h3 className="text-2xl font-light text-foreground">{t("thankYou")}</h3>
+                <div className="flex h-full min-h-[400px] flex-col items-center justify-center text-center animate-in fade-in zoom-in-95 duration-500">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-accent/15">
+                    <CheckCircle className="h-10 w-10 text-accent" />
+                  </div>
+                  <h3 className="mt-6 text-4xl font-light text-foreground">{t("thankYou")}</h3>
                   <p className="mt-4 text-muted-foreground">{t("thankYouMessage")}</p>
-                  <Button variant="outline" className="mt-8 bg-transparent" onClick={() => setIsSubmitted(false)}>
+                  <Button variant="outline" className="mt-8 rounded-full bg-transparent" onClick={() => setIsSubmitted(false)}>
                     {t("submitAnotherInquiry")}
                   </Button>
                 </div>
               ) : (
                 <>
-                  <h3 className="text-2xl font-light text-foreground">{t("eventInquiry")}</h3>
+                  <h3 className="text-3xl sm:text-4xl font-light text-foreground">{t("eventInquiry")}</h3>
                   <p className="mt-2 text-sm text-muted-foreground">
                     {t("inquiryFormDescription")}
                   </p>
 
                   {error && (
-                    <div className="mt-4 p-3 bg-destructive/10 border border-destructive/30 rounded-md">
+                    <div className="mt-6 rounded-xl border border-destructive/30 bg-destructive/10 p-4 animate-in fade-in slide-in-from-top-2" role="alert">
                       <p className="text-sm text-destructive">{error}</p>
                     </div>
                   )}
 
-                  <form onSubmit={handleSubmit} className="mt-8 space-y-6">
-                    <div className="grid sm:grid-cols-2 gap-6">
+                  <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+                    <div className="grid gap-5 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="name">{t("name")} *</Label>
+                        <Label htmlFor="name" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("name")} *</Label>
                         <Input
                           id="name"
                           name="name"
+                          autoComplete="name"
                           value={formData.name}
                           onChange={handleChange}
                           required
-                          className="bg-secondary/50"
+                          className={fieldClass}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="email">{t("email")} *</Label>
+                        <Label htmlFor="email" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("email")} *</Label>
                         <Input
                           id="email"
                           name="email"
                           type="email"
+                          autoComplete="email"
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          className="bg-secondary/50"
+                          className={fieldClass}
                         />
                       </div>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="grid gap-5 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
                       <div className="space-y-2">
-                        <Label htmlFor="countryCode">{t("phoneCountryCode")} *</Label>
+                        <Label htmlFor="countryCode" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("phoneCountryCode")} *</Label>
                         <select
                           id="countryCode"
                           name="countryCode"
                           value={formData.countryCode}
                           onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
                           required
-                          className="w-full px-3 py-2 bg-secondary/50 border border-input rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                          className="h-12 w-full rounded-xl border border-border/70 bg-secondary/40 px-4 text-base md:text-sm outline-none transition-colors focus:border-primary focus:bg-background focus:ring-[3px] focus:ring-primary/20"
                         >
                           {countryCodes.map((item) => (
                             <option key={item.code} value={item.code}>
@@ -304,23 +314,24 @@ export function EventsSectionClient() {
                         </select>
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="phone">{t("phoneNumber")} *</Label>
+                        <Label htmlFor="phone" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("phoneNumber")} *</Label>
                         <Input
                           id="phone"
                           name="phone"
                           type="tel"
+                          autoComplete="tel-national"
                           placeholder="1234567890"
                           value={formData.phone}
                           onChange={handleChange}
                           required
-                          className="bg-secondary/50"
+                          className={fieldClass}
                         />
                       </div>
                     </div>
 
-                    <div className="grid sm:grid-cols-2 gap-6">
+                    <div className="grid gap-5 sm:grid-cols-2">
                       <div className="space-y-2">
-                        <Label htmlFor="eventDate">{t("eventDate")} *</Label>
+                        <Label htmlFor="eventDate" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("eventDate")} *</Label>
                         <Input
                           id="eventDate"
                           name="eventDate"
@@ -328,25 +339,26 @@ export function EventsSectionClient() {
                           value={formData.eventDate}
                           onChange={handleChange}
                           required
-                          className="bg-secondary/50"
+                          className={fieldClass}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="guests">{t("numberOfGuests")} *</Label>
+                        <Label htmlFor="guests" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("numberOfGuests")} *</Label>
                         <Input
                           id="guests"
                           name="guests"
                           type="number"
+                          inputMode="numeric"
                           value={formData.guests}
                           onChange={handleChange}
                           required
-                          className="bg-secondary/50"
+                          className={fieldClass}
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="message">{t("message")}</Label>
+                      <Label htmlFor="message" className="text-xs uppercase tracking-[0.12em] text-muted-foreground">{t("message")}</Label>
                       <Textarea
                         id="message"
                         name="message"
@@ -354,18 +366,32 @@ export function EventsSectionClient() {
                         onChange={handleChange}
                         rows={4}
                         placeholder={t("message")}
-                        className="bg-secondary/50 resize-none"
+                        className="resize-none rounded-xl border-border/70 bg-secondary/40 px-4 py-3 text-base transition-colors focus-visible:border-primary focus-visible:bg-background focus-visible:ring-primary/20"
                       />
                     </div>
 
-                    <Button type="submit" disabled={isLoading} className="w-full bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed">
-                      {isLoading ? "Sending..." : t("submitInquiry")}
+                    <Button
+                      type="submit"
+                      disabled={isLoading}
+                      className="group h-14 w-full rounded-full bg-primary text-base text-primary-foreground hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      {isLoading ? (
+                        <span className="inline-flex items-center gap-2">
+                          <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
+                          {t("sending")}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-2">
+                          {t("submitInquiry")}
+                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      )}
                     </Button>
                   </form>
                 </>
               )}
-            </CardContent>
-          </Card>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

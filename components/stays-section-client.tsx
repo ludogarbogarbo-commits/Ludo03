@@ -1,54 +1,71 @@
 "use client"
 
+import { ArrowUpRight, Waves, Home, Sun, Trophy, ShieldCheck } from "lucide-react"
 import { SITE_CONFIG } from "@/lib/constants"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { useLanguage } from "@/lib/language-context"
+import { Reveal } from "./motion/reveal"
+import { SectionHeading } from "./motion/section-heading"
+import { cn } from "@/lib/utils"
 
 export function StaysSectionClient() {
   const { t } = useLanguage()
 
   const highlights = [
-    { titleKey: "poolJacuzzi", descKey: "poolDescription" },
-    { titleKey: "twoLevelApartment", descKey: "apartmentDescription" },
-    { titleKey: "balconyPorch", descKey: "porchDescription" },
-    { titleKey: "sportsTitle", descKey: "sportsDescription" },
-    { titleKey: "privacyTitle", descKey: "privacyDescription" },
+    { titleKey: "poolJacuzzi", descKey: "poolDescription", img: "/images/jacuzzi.jpg", Icon: Waves, span: "sm:col-span-2 lg:row-span-2" },
+    { titleKey: "twoLevelApartment", descKey: "apartmentDescription", img: "/images/interiors.jpg", Icon: Home, span: "" },
+    { titleKey: "balconyPorch", descKey: "porchDescription", img: "/images/porch.jpg", Icon: Sun, span: "" },
+    { titleKey: "sportsTitle", descKey: "sportsDescription", img: "/images/football.jpg", Icon: Trophy, span: "" },
+    { titleKey: "privacyTitle", descKey: "privacyDescription", img: "/images/giardino-palme.jpg", Icon: ShieldCheck, span: "" },
   ]
 
   return (
-    <section id="stay" className="py-24 sm:py-32 bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-foreground">
-            {t("staysTitle")}
-          </h2>
-          <p className="mt-6 text-lg text-muted-foreground leading-relaxed">{t("staysDescription")}</p>
+    <section id="stay" className="py-24 sm:py-36 bg-secondary/60">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading eyebrow={t("staysEyebrow")} title={t("staysTitle")} description={t("staysDescription")} />
+          <Reveal delay={200} className="shrink-0">
+            <a
+              href={SITE_CONFIG.vikeyBookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex h-14 items-center gap-2 rounded-full bg-primary px-8 text-sm font-medium text-primary-foreground transition-all hover:gap-3 hover:bg-primary/90"
+            >
+              {t("checkAvailability")}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+            </a>
+          </Reveal>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
-          {highlights.map((highlight, index) => (
-            <Card key={index} className="bg-secondary/50 border-0 hover:bg-secondary transition-colors duration-300">
-              <CardContent className="p-6 text-center">
-                <h3 className="text-lg font-medium text-foreground">{t(highlight.titleKey as any)}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{t(highlight.descKey as any)}</p>
-              </CardContent>
-            </Card>
+        <div className="mt-14 grid auto-rows-[18rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-4">
+          {highlights.map(({ titleKey, descKey, img, Icon, span }, index) => (
+            <Reveal key={titleKey} delay={index * 90} className={cn("h-full", span)}>
+              <article className="group relative h-full overflow-hidden rounded-3xl bg-muted">
+                <img
+                  src={img}
+                  alt={t(titleKey as any)}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent transition-opacity duration-500 group-hover:from-black/85" />
+                <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-md transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <h3 className={cn("font-light leading-tight", index === 0 ? "text-3xl sm:text-4xl" : "text-2xl")}>
+                    {t(titleKey as any)}
+                  </h3>
+                  <p className="mt-2 max-h-0 overflow-hidden text-sm text-white/80 opacity-0 transition-all duration-500 group-hover:max-h-20 group-hover:opacity-100 max-lg:max-h-20 max-lg:opacity-100">
+                    {t(descKey as any)}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-16 text-center">
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary text-primary-foreground hover:bg-primary/90 px-10 py-6 text-base font-medium"
-          >
-            <a href={SITE_CONFIG.vikeyBookingUrl} target="_blank" rel="noopener noreferrer">
-              {t("checkAvailability")}
-            </a>
-          </Button>
-          <p className="mt-4 text-sm text-muted-foreground">{t("staysNote")}</p>
-        </div>
+        <Reveal className="mt-8">
+          <p className="text-sm text-muted-foreground">{t("staysNote")}</p>
+        </Reveal>
       </div>
     </section>
   )
