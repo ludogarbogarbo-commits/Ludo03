@@ -185,6 +185,19 @@
   animation: ken-burns 14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+/* Hero photo: soft fade-in with no zoom, so the full scene stays framed */
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.hero-fade {
+  animation: hero-fade 1.6s ease-out both;
+}
+
 /* Infinite horizontal marquee */
 @keyframes marquee {
   from {
@@ -232,6 +245,7 @@
     transition: none !important;
   }
   .ken-burns,
+  .hero-fade,
   .marquee-track {
     animation: none !important;
   }

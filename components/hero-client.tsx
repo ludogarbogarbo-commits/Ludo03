@@ -38,12 +38,12 @@ export function HeroClient() {
         <img
           src="/images/pool.jpg"
           alt="Villa Maria Pia swimming pool surrounded by gardens and cypress trees"
-          className="ken-burns h-full w-full object-cover"
+          className="hero-fade h-full w-full object-cover object-[50%_72%]"
           fetchPriority="high"
         />
       </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/80" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/70" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/5 to-transparent" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-32 sm:px-8 sm:pb-32">
         <p
