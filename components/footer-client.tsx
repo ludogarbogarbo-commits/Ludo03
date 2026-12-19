@@ -3,9 +3,14 @@
 import { ArrowUp } from "lucide-react"
 import { SITE_CONFIG } from "@/lib/constants"
 import { useLanguage } from "@/lib/language-context"
+import Link from "next/link"
+import { legalTranslations } from "@/lib/legal-translations"
+import { useConsent } from "@/components/consent/consent-provider"
 
 export function FooterClient() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const { openPreferences } = useConsent()
+  const l = legalTranslations[language]
 
   return (
     <footer className="overflow-hidden bg-foreground text-white">
@@ -38,9 +43,17 @@ export function FooterClient() {
           <p>
             © {new Date().getFullYear()} {SITE_CONFIG.propertyName}. {t("allRightsReserved")}
           </p>
-          <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white transition-colors">
-            {SITE_CONFIG.email}
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              {l.footerPrivacy}
+            </Link>
+            <button type="button" onClick={openPreferences} className="hover:text-white transition-colors">
+              {l.footerCookiePrefs}
+            </button>
+            <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-white transition-colors">
+              {SITE_CONFIG.email}
+            </a>
+          </div>
         </div>
       </div>
     </footer>

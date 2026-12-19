@@ -10,10 +10,13 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { Phone, Mail, MessageCircle, CheckCircle, ArrowRight, Clock } from "lucide-react"
 import { useLanguage } from "@/lib/language-context"
+import Link from "next/link"
+import { trackEvent } from "@/lib/analytics"
+import { legalTranslations } from "@/lib/legal-translations"
 import { Reveal } from "./motion/reveal"
 
 export function EventsSectionClient() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [error, setError] = useState("")
   const [isLoading, setIsLoading] = useState(false)
@@ -89,6 +92,7 @@ export function EventsSectionClient() {
       const data = await response.json()
 
       if (response.ok && data.ok) {
+        trackEvent("generate_lead", { form: "event_inquiry", guests: formData.guests || undefined })
         setIsSubmitted(true)
         // Reset form after showing success
         setTimeout(() => {
@@ -389,6 +393,12 @@ export function EventsSectionClient() {
                         </span>
                       )}
                     </Button>
+                    <p className="text-center text-xs text-muted-foreground">
+                      {legalTranslations[language].formPrivacyNotice}{" "}
+                      <Link href="/privacy" className="underline underline-offset-2 hover:text-foreground">
+                        {legalTranslations[language].formPrivacyLink}
+                      </Link>
+                    </p>
                   </form>
                 </>
               )}

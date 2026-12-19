@@ -3,6 +3,9 @@ import type { Metadata, Viewport } from "next"
 import { Cormorant_Garamond, Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { LanguageProvider } from "@/lib/language-context"
+import { ConsentProvider } from "@/components/consent/consent-provider"
+import { CookieBanner } from "@/components/consent/cookie-banner"
+import { AnalyticsScripts } from "@/components/consent/analytics-scripts"
 import "./globals.css"
 
 const _cormorant = Cormorant_Garamond({
@@ -55,7 +58,12 @@ export default function RootLayout({
     <html lang="en" className={`${_cormorant.variable} ${_inter.variable}`}>
       <body className="font-sans antialiased">
         <LanguageProvider>
-          {children}
+          <ConsentProvider>
+            {children}
+            <CookieBanner />
+            <AnalyticsScripts />
+          </ConsentProvider>
+          {/* Vercel Web Analytics: conteggio visite anonimo e senza cookie, non richiede consenso */}
           <Analytics />
         </LanguageProvider>
       </body>
