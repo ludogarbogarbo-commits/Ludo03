@@ -29,7 +29,18 @@ export function AutoTracking() {
       if (!link) return
       const href = link.getAttribute("href") || ""
       const name = classifyLink(href)
-      if (name) trackEvent(name, { location: placeOf(link) })
+      if (!name) return
+      const location = placeOf(link)
+      // intent: distingue chi vuole soggiornare (Vikey / appartamento) da chi vuole organizzare un evento.
+      const intent =
+        name === "click_booking" || location === "stay"
+          ? "stay"
+          : name === "click_plan_event" || location === "events"
+            ? "event"
+            : "general"
+      const params: Record<string, string> = { location, intent }
+      if (name === "click_phone") params.number = href.replace("tel:", "").replace(/\s+/g, "")
+      trackEvent(name, params)
     }
 
     let formStarted = false
