@@ -19,7 +19,6 @@ export const translations = {
     estateDescription:
       "A sprawling private sanctuary nestled in the heart of the Italian countryside. Over two hectares of manicured gardens, Mediterranean cypress trees, and exclusive amenities await you.",
     hectares: "Hectares",
-    private: "Private",
     green: "Green",
     countrysideViews: "Countryside Views",
     exclusiveBooking: "Exclusive Booking",
@@ -89,21 +88,11 @@ export const translations = {
     locationDescription:
       "Nestled in a serene countryside setting, Villa Maria Pia offers the perfect balance of privacy and accessibility. The estate is conveniently located near local attractions, restaurants, and charming villages while maintaining complete seclusion.",
     locationNote: "Exact address provided after booking confirmation.",
-    mapPlaceholder: "Map placeholder",
-    exactLocationAfterBooking: "Exact location shared after booking",
     openOnGoogleMaps: "Open on Google Maps",
 
     // Reviews
     reviewsTitle: "Guest ratings",
     reviewsSubtitle: "Verified scores from the platforms where guests book Villa Maria Pia.",
-    reviewMarcoName: "Marco R.",
-    reviewMarcoText: "An absolutely stunning property. The attention to detail was remarkable, and the grounds exceeded our expectations.",
-    reviewSophieName: "Sophie L.",
-    reviewSophieText: "We hosted our anniversary here and it was pure magic. The pool area at sunset is unforgettable.",
-    reviewFilippoName: "Filippo M.",
-    reviewFilippoText: "Perfect for a family retreat. The kids loved the sports facilities while we relaxed by the jacuzzi.",
-    reviewCatherineName: "Catherine M.",
-    reviewCatherineText: "Elegance meets comfort. Every corner of this villa feels carefully curated.",
 
     // FAQ
     faqTitle: "Frequently Asked Questions",
@@ -226,6 +215,18 @@ export const translations = {
     guestsLove4: "Spotless, spacious rooms",
     guestsLove5: "Football, volleyball and space for kids",
     guestsLove6: "Quiet countryside, close to Rome",
+    galleryPool: "Pool",
+    galleryJacuzzi: "Private jacuzzi",
+    galleryGarden: "Garden",
+    galleryPorch: "Porch",
+    galleryFootball: "Football field",
+    galleryBedroom: "Bedroom",
+    galleryBedroomYellow: "Second bedroom",
+    galleryPortico: "Portico",
+    galleryKitchen: "Kitchen",
+    galleryGazebo: "Gazebo",
+    galleryPoolEvent: "Poolside event",
+    galleryPalms: "Garden with palms",
   },
   it: {
     // Navigation & Buttons
@@ -247,7 +248,6 @@ export const translations = {
     estateDescription:
       "Un santuario privato che si estende nel cuore della campagna italiana. Oltre due ettari di giardini curati, cipressi mediterranei e servizi esclusivi vi aspettano.",
     hectares: "Ettari",
-    private: "Privato",
     green: "Verde",
     countrysideViews: "Viste sulla Campagna",
     exclusiveBooking: "Prenotazione Esclusiva",
@@ -323,21 +323,11 @@ export const translations = {
     locationDescription:
       "Situata in un'ambientazione tranquilla della campagna, Villa Maria Pia offre il perfetto equilibrio tra privacy e accessibilità. La tenuta si trova comodamente vicino alle attrazioni locali, ai ristoranti e ai villaggi affascinanti mantenendo completa privacy.",
     locationNote: "L'indirizzo esatto viene fornito dopo la conferma della prenotazione.",
-    mapPlaceholder: "Segnaposto mappa",
-    exactLocationAfterBooking: "Posizione esatta condivisa dopo la prenotazione",
     openOnGoogleMaps: "Apri su Google Maps",
 
     // Reviews
     reviewsTitle: "Le valutazioni degli ospiti",
     reviewsSubtitle: "Punteggi verificati dalle piattaforme su cui gli ospiti prenotano Villa Maria Pia.",
-    reviewMarcoName: "Marco R.",
-    reviewMarcoText: "Una proprietà assolutamente straordinaria. L'attenzione ai dettagli era notevole e il parco ha superato le nostre aspettative.",
-    reviewSophieName: "Sophie L.",
-    reviewSophieText: "Abbiamo celebrato il nostro anniversario qui ed è stato pura magia. L'area della piscina al tramonto è indimenticabile.",
-    reviewFilippoName: "Filippo M.",
-    reviewFilippoText: "Perfetto per una vacanza in famiglia. Ai bambini è piaciuto moltissimo le strutture sportive mentre noi ci rilassavamo nella vasca idromassaggio.",
-    reviewCatherineName: "Catherine M.",
-    reviewCatherineText: "L'eleganza incontra il comfort. Ogni angolo di questa villa sembra curato nei dettagli.",
 
     // FAQ
     faqTitle: "Domande Frequenti",
@@ -453,6 +443,18 @@ export const translations = {
     guestsLove4: "Ambienti puliti e spaziosi",
     guestsLove5: "Calcio, pallavolo e spazio per i bambini",
     guestsLove6: "Campagna tranquilla, vicino a Roma",
+    galleryPool: "Piscina",
+    galleryJacuzzi: "Jacuzzi privata",
+    galleryGarden: "Giardino",
+    galleryPorch: "Veranda",
+    galleryFootball: "Campo da calcio",
+    galleryBedroom: "Camera da letto",
+    galleryBedroomYellow: "Seconda camera",
+    galleryPortico: "Portico",
+    galleryKitchen: "Cucina",
+    galleryGazebo: "Gazebo",
+    galleryPoolEvent: "Evento a bordo piscina",
+    galleryPalms: "Giardino con palme",
   },
 }
 

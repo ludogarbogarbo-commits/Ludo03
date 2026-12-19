@@ -1,6 +1,7 @@
 "use client"
 
 import { MapPin, ArrowUpRight } from "lucide-react"
+import { SITE_CONFIG } from "@/lib/constants"
 import { useLanguage } from "@/lib/language-context"
 import { Reveal } from "./motion/reveal"
 import { SectionHeading } from "./motion/section-heading"
@@ -24,13 +25,13 @@ export function LocationSectionClient() {
 
           <Reveal delay={120} className="lg:col-span-7">
             <a
-              href="https://maps.app.goo.gl/T3TMC3XimM6T9saq6?g_st=it"
+              href={SITE_CONFIG.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative block aspect-[4/3] overflow-hidden rounded-[2rem]"
             >
               <img
-                src="/map-location.png"
+                src="/map-location.webp"
                 alt="Villa Maria Pia Location"
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-[1500ms] ease-out group-hover:scale-105"

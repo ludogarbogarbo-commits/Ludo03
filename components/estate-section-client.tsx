@@ -33,7 +33,7 @@ export function EstateSectionClient() {
         <Reveal delay={100} className="mt-14">
           <div className="group relative aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9] overflow-hidden rounded-[2rem]">
             <Image
-              src="/images/drone-20villa.jpg"
+              src="/images/drone-villa.webp"
               alt="Aerial view of Villa Maria Pia estate with pool, gardens and Mediterranean architecture"
               fill
               sizes="100vw"

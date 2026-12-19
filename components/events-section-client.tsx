@@ -128,7 +128,7 @@ export function EventsSectionClient() {
       {/* Immersive banner */}
       <div className="relative overflow-hidden grain">
         <img
-          src="/images/events-hero.jpg"
+          src="/images/events-hero.webp"
           alt="Events at Villa Maria Pia"
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover opacity-70"

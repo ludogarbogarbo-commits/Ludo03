@@ -41,7 +41,7 @@ export function HeroClient() {
       {/* Background photo */}
       <div ref={bg} className="absolute inset-0 will-change-transform">
         <img
-          src="/images/pool.jpg"
+          src="/images/pool.webp"
           alt="Villa Maria Pia swimming pool surrounded by gardens and cypress trees"
           className="hero-fade h-full w-full object-cover object-[50%_72%]"
           fetchPriority="high"
