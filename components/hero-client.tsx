@@ -61,8 +61,12 @@ export function HeroClient() {
             className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium backdrop-blur-md transition-colors hover:bg-white/20"
           >
             <Star className="h-3.5 w-3.5 fill-accent text-accent" />
-            {SITE_CONFIG.ratings.airbnb.score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} {t("onAirbnb")} ·{" "}
-            {SITE_CONFIG.ratings.booking.score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} {t("onBooking")}
+            {(["google", "airbnb", "booking"] as const)
+              .map(
+                (p) =>
+                  `${SITE_CONFIG.ratings[p].score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} ${p[0].toUpperCase()}${p.slice(1)}`,
+              )
+              .join(" · ")}
           </a>
         </div>
 
