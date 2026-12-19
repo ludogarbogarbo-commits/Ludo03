@@ -7,15 +7,8 @@ import { useLanguage } from "@/lib/language-context"
 import { Reveal } from "./motion/reveal"
 import { SectionHeading } from "./motion/section-heading"
 
-function getImageSrc(
-  image: { caption: string; src?: string; query?: string },
-  size: { width: number; height: number },
-) {
-  if (image.src) {
-    return image.src
-  }
-  return `/placeholder.svg?height=${size.height}&width=${size.width}&query=${encodeURIComponent(image.query || image.caption)}`
-}
+// Lighter copy of a gallery photo, used for the grid and the lightbox strip
+const thumb = (src: string) => src.replace("/images/", "/images/thumbs/")
 
 export function GallerySection() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null)
@@ -62,11 +55,11 @@ export function GallerySection() {
               <button
                 onClick={() => setSelectedImage(index)}
                 className="group relative block w-full overflow-hidden rounded-2xl bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
-                aria-label={`View ${image.caption}`}
+                aria-label={t(image.caption as any)}
               >
                 <img
-                  src={getImageSrc(image, { width: 600, height: 600 })}
-                  alt={image.caption}
+                  src={thumb(image.src)}
+                  alt={t(image.caption as any)}
                   loading="lazy"
                   className={`w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 ${
                     index % 3 === 0 ? "aspect-[3/4]" : index % 3 === 1 ? "aspect-square" : "aspect-[4/3]"
@@ -74,7 +67,7 @@ export function GallerySection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute inset-x-0 bottom-0 flex translate-y-3 items-center justify-between p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                  <p className="text-sm font-medium text-white">{image.caption}</p>
+                  <p className="text-sm font-medium text-white">{t(image.caption as any)}</p>
                   <Expand className="h-4 w-4 text-white" />
                 </div>
               </button>
@@ -115,8 +108,8 @@ export function GallerySection() {
           <div className="relative flex flex-1 items-center justify-center px-4 sm:px-20 min-h-0">
             <img
               key={selectedImage}
-              src={getImageSrc(images[selectedImage], { width: 1600, height: 1000 })}
-              alt={images[selectedImage].caption}
+              src={images[selectedImage].src}
+              alt={t(images[selectedImage].caption as any)}
               onClick={(e) => e.stopPropagation()}
               className="max-h-full max-w-full rounded-xl object-contain animate-in fade-in zoom-in-95 duration-500"
             />
@@ -142,7 +135,7 @@ export function GallerySection() {
             </button>
           </div>
 
-          <p className="py-3 text-center font-serif text-xl text-white">{images[selectedImage].caption}</p>
+          <p className="py-3 text-center font-serif text-xl text-white">{t(images[selectedImage].caption as any)}</p>
 
           {/* Thumbnails */}
           <div className="flex justify-center gap-2 overflow-x-auto px-4 pb-6" onClick={(e) => e.stopPropagation()}>
@@ -153,9 +146,9 @@ export function GallerySection() {
                 className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg transition-all ${
                   index === selectedImage ? "opacity-100 ring-2 ring-accent" : "opacity-40 hover:opacity-80"
                 }`}
-                aria-label={`View image ${index + 1}`}
+                aria-label={t(img.caption as any)}
               >
-                <img src={getImageSrc(img, { width: 120, height: 120 })} alt="" loading="lazy" className="h-full w-full object-cover" />
+                <img src={thumb(img.src)} alt="" loading="lazy" className="h-full w-full object-cover" />
               </button>
             ))}
           </div>

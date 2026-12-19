@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, Waves, Home, Sun, Trophy, ShieldCheck } from "lucide-react"
+import { ArrowUpRight, Waves, Home, Sun, Trophy, ShieldCheck, Users, BedDouble, Bed, Bath } from "lucide-react"
 import { SITE_CONFIG } from "@/lib/constants"
 import { useLanguage } from "@/lib/language-context"
 import { Reveal } from "./motion/reveal"
@@ -11,11 +11,11 @@ export function StaysSectionClient() {
   const { t } = useLanguage()
 
   const highlights = [
-    { titleKey: "poolJacuzzi", descKey: "poolDescription", img: "/images/jacuzzi.jpg", Icon: Waves, span: "sm:col-span-2 lg:row-span-2" },
-    { titleKey: "twoLevelApartment", descKey: "apartmentDescription", img: "/images/interiors.jpg", Icon: Home, span: "" },
-    { titleKey: "balconyPorch", descKey: "porchDescription", img: "/images/porch.jpg", Icon: Sun, span: "" },
-    { titleKey: "sportsTitle", descKey: "sportsDescription", img: "/images/football.jpg", Icon: Trophy, span: "" },
-    { titleKey: "privacyTitle", descKey: "privacyDescription", img: "/images/giardino-palme.jpg", Icon: ShieldCheck, span: "" },
+    { titleKey: "poolJacuzzi", descKey: "poolDescription", img: "/images/jacuzzi.webp", Icon: Waves, span: "sm:col-span-2 lg:row-span-2" },
+    { titleKey: "twoLevelApartment", descKey: "apartmentDescription", img: "/images/thumbs/interiors.webp", Icon: Home, span: "" },
+    { titleKey: "balconyPorch", descKey: "porchDescription", img: "/images/thumbs/porch.webp", Icon: Sun, span: "" },
+    { titleKey: "sportsTitle", descKey: "sportsDescription", img: "/images/thumbs/football.webp", Icon: Trophy, span: "" },
+    { titleKey: "privacyTitle", descKey: "privacyDescription", img: "/images/thumbs/giardino-palme.webp", Icon: ShieldCheck, span: "" },
   ]
 
   return (
@@ -36,7 +36,29 @@ export function StaysSectionClient() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid auto-rows-[18rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-4">
+        {/* Key facts */}
+        <div className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { Icon: Users, value: SITE_CONFIG.facts.guests, label: t("guestsLabel") },
+            { Icon: BedDouble, value: SITE_CONFIG.facts.bedrooms, label: t("bedroomsLabel") },
+            { Icon: Bed, value: SITE_CONFIG.facts.beds, label: t("bedsLabel") },
+            { Icon: Bath, value: SITE_CONFIG.facts.bathrooms, label: t("bathroomLabel") },
+          ].map(({ Icon, value, label }, i) => (
+            <Reveal key={label} delay={i * 70}>
+              <div className="flex items-center gap-4 rounded-2xl bg-background p-5">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary text-primary">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <p className="leading-tight">
+                  <span className="block font-serif text-3xl font-light text-foreground">{value}</span>
+                  <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{label}</span>
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <div className="mt-4 grid auto-rows-[18rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:auto-rows-[16rem] lg:grid-cols-4">
           {highlights.map(({ titleKey, descKey, img, Icon, span }, index) => (
             <Reveal key={titleKey} delay={index * 90} className={cn("h-full", span)}>
               <article className="group relative h-full overflow-hidden rounded-3xl bg-muted">

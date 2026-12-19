@@ -13,7 +13,7 @@ export function ContactSectionClient() {
   return (
     <section id="contact" className="relative overflow-hidden bg-foreground text-white grain">
       <img
-        src="/images/garden.jpg"
+        src="/images/garden.webp"
         alt=""
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover opacity-35"
