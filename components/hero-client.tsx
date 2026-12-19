@@ -29,7 +29,12 @@ export function HeroClient() {
   }, [])
 
   const words = t("heroHeadline").split(" ")
-  const marqueeItems = [t("poolJacuzzi"), t("twoLevelApartment"), t("balconyPorch"), t("sportsTitle"), t("privacyTitle"), t("eventsTitle")]
+  const highlights = [
+    { title: t("heroFactPool"), caption: t("heroFactPoolCaption") },
+    { title: t("heroFactGrounds"), caption: t("heroFactGroundsCaption") },
+    { title: t("heroFactGuests"), caption: t("heroFactGuestsCaption") },
+    { title: t("heroFactExclusive"), caption: t("heroFactExclusiveCaption") },
+  ]
 
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden bg-foreground text-white grain">
@@ -56,7 +61,8 @@ export function HeroClient() {
             className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium backdrop-blur-md transition-colors hover:bg-white/20"
           >
             <Star className="h-3.5 w-3.5 fill-accent text-accent" />
-            {SITE_CONFIG.ratings.airbnb.score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} {t("onAirbnb")} · {t("superhost")}
+            {SITE_CONFIG.ratings.airbnb.score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} {t("onAirbnb")} ·{" "}
+            {SITE_CONFIG.ratings.booking.score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} {t("onBooking")}
           </a>
         </div>
 
@@ -114,17 +120,20 @@ export function HeroClient() {
         <ArrowDown className="h-4 w-4 animate-bounce" />
       </a>
 
-      {/* Feature marquee */}
-      <div className="marquee relative z-10 border-t border-white/15 bg-black/20 py-4 backdrop-blur-md">
-        <div className="marquee-track" style={{ ["--marquee-duration" as string]: "45s" }}>
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-            <span key={i} className="flex items-center gap-8 pr-8 font-serif text-lg sm:text-xl italic text-white/85">
-              {item}
-              <span className="text-accent not-italic">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      {/* Key facts: a quiet, static strip */}
+      <ul className="relative z-10 grid grid-cols-2 border-t border-white/20 bg-black/25 backdrop-blur-md lg:grid-cols-4">
+        {highlights.map((item, i) => (
+          <li
+            key={item.title}
+            className={`px-5 py-3.5 sm:px-8 lg:py-5 ${i % 2 === 1 ? "border-l border-white/15" : ""} ${
+              i >= 2 ? "max-lg:border-t max-lg:border-white/15" : ""
+            } ${i === 2 ? "lg:border-l lg:border-white/15" : ""}`}
+          >
+            <p className="font-serif text-lg leading-tight sm:text-2xl">{item.title}</p>
+            <p className="mt-1 hidden text-xs uppercase tracking-[0.18em] text-white/60 sm:block">{item.caption}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

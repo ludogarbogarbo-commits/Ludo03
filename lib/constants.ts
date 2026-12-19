@@ -28,6 +28,16 @@ export const SITE_CONFIG = {
     },
     booking: {
       url: "https://www.booking.com/hotel/it/villa-maria-pia-aranova1.it.html",
+      score: 8.6,
+      count: 35,
+      categories: [
+        { key: "ratingStaff", value: 9.1 },
+        { key: "ratingLocation", value: 9.0 },
+        { key: "ratingCleanliness", value: 8.9 },
+        { key: "ratingComfort", value: 8.8 },
+        { key: "ratingFacilities", value: 8.5 },
+        { key: "ratingValue", value: 8.0 },
+      ],
     },
   },
 
