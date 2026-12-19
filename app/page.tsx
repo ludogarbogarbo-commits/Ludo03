@@ -13,6 +13,7 @@ import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 import { ScrollProgress } from "@/components/motion/scroll-progress"
 import { WhatsAppFab } from "@/components/whatsapp-fab"
+import { MobileActionBar } from "@/components/mobile-action-bar"
 
 export default function Home() {
   return (
@@ -32,6 +33,8 @@ export default function Home() {
       <ContactSection />
       <Footer />
       <WhatsAppFab />
+      <MobileActionBar />
+      <div aria-hidden="true" className="h-20 bg-foreground md:hidden" />
     </main>
   )
 }

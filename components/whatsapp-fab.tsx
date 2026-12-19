@@ -24,7 +24,7 @@ export function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("messageViaWhatsApp")}
-      className={`group fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-full bg-[#25D366] p-4 text-white shadow-xl shadow-black/20 transition-all duration-500 hover:scale-105 hover:pr-5 sm:bottom-8 sm:right-8 ${
+      className={`group fixed bottom-5 right-5 z-30 hidden md:flex items-center gap-2 rounded-full bg-[#25D366] p-4 text-white shadow-xl shadow-black/20 transition-all duration-500 hover:scale-105 hover:pr-5 sm:bottom-8 sm:right-8 ${
         visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >

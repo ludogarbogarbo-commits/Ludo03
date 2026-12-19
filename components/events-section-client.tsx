@@ -112,6 +112,9 @@ export function EventsSectionClient() {
 
   const eventTypes = [
     t("eventTypeWeddings"),
+    t("eventTypeBirthdays"),
+    t("eventTypeGraduations"),
+    t("eventTypeBaptisms"),
     t("eventTypePrivateCelebrations"),
     t("eventTypeCorporateRetreats"),
     t("eventTypeDaytimeGatherings"),
@@ -147,6 +150,7 @@ export function EventsSectionClient() {
             <p className="mt-8 max-w-2xl text-base sm:text-lg leading-relaxed text-white/80 text-pretty">
               {t("eventsDescription")}
             </p>
+            <p className="mt-3 text-sm text-white/60">{t("eventsCapacityNote")}</p>
           </Reveal>
           <div className="mt-10 flex flex-wrap gap-3">
             {eventTypes.map((type, index) => (

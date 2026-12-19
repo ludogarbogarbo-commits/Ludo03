@@ -9,6 +9,31 @@ export const SITE_CONFIG = {
   whatsapp: "+39 3924399950",
   email: "mariapiaeventi@gmail.com",
 
+  // Real platform ratings (checked on the listings, Dec 2026). Update when they change.
+  ratings: {
+    airbnb: {
+      url: "https://www.airbnb.it/rooms/1315909022175138263",
+      score: 4.86,
+      count: 21,
+      superhost: true,
+      fiveStarShare: 86,
+      categories: [
+        { key: "ratingCleanliness", value: 5.0 },
+        { key: "ratingAccuracy", value: 4.8 },
+        { key: "ratingCheckIn", value: 4.9 },
+        { key: "ratingCommunication", value: 4.9 },
+        { key: "ratingLocation", value: 4.7 },
+        { key: "ratingValue", value: 4.8 },
+      ],
+    },
+    booking: {
+      url: "https://www.booking.com/hotel/it/villa-maria-pia-aranova1.it.html",
+    },
+  },
+
+  // Apartment facts (from the Airbnb listing)
+  facts: { guests: 6, bedrooms: 2, beds: 5, bathrooms: 1 },
+
   // Hero
   heroHeadline: "A private estate for unforgettable stays and elegant events.",
   heroSubheadline: "Two-level central apartment, pool & private jacuzzi, expansive gardens with sport areas.",

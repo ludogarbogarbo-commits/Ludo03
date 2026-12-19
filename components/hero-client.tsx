@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import { ArrowUpRight, ArrowDown } from "lucide-react"
+import { ArrowUpRight, ArrowDown, Star } from "lucide-react"
 import { SITE_CONFIG } from "@/lib/constants"
 import { useLanguage } from "@/lib/language-context"
 
@@ -46,13 +46,19 @@ export function HeroClient() {
       <div className="absolute inset-0 bg-gradient-to-r from-black/35 via-black/5 to-transparent" />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-32 sm:px-8 sm:pb-32">
-        <p
-          className="word-rise inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.25em] backdrop-blur-md"
-          style={{ animationDelay: "200ms" }}
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-          {t("heroEyebrow")}
-        </p>
+        <div className="word-rise flex flex-wrap items-center gap-2" style={{ animationDelay: "200ms" }}>
+          <p className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.25em] backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
+            {t("heroEyebrow")}
+          </p>
+          <a
+            href="#reviews"
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium backdrop-blur-md transition-colors hover:bg-white/20"
+          >
+            <Star className="h-3.5 w-3.5 fill-accent text-accent" />
+            {SITE_CONFIG.ratings.airbnb.score.toLocaleString(language === "it" ? "it-IT" : "en-GB")} {t("onAirbnb")} · {t("superhost")}
+          </a>
+        </div>
 
         {/* key forces the word animation to replay on language change */}
         <h1
