@@ -92,7 +92,7 @@ export const translations = {
 
     // Reviews
     reviewsTitle: "Guest ratings",
-    reviewsSubtitle: "Verified scores from the platforms where guests book Villa Maria Pia.",
+    reviewsSubtitle: "Real scores from Google, Airbnb and Booking.com.",
 
     // FAQ
     faqTitle: "Frequently Asked Questions",
@@ -180,13 +180,13 @@ export const translations = {
     bathroomLabel: "bathroom",
     superhost: "Superhost",
     reviewsCountLabel: "reviews",
-    onAirbnb: "on Airbnb",
     ratingCleanliness: "Cleanliness",
     ratingAccuracy: "Accuracy",
     ratingCheckIn: "Check-in",
     ratingCommunication: "Communication",
     ratingLocation: "Location",
     ratingValue: "Value",
+    readOnGoogle: "Read the reviews on Google",
     readOnAirbnb: "Read the reviews on Airbnb",
     readOnBooking: "Read the reviews on Booking.com",
     bookDirectTitle: "Book direct, talk to us",
@@ -203,7 +203,6 @@ export const translations = {
     heroFactGuestsCaption: "Two-level apartment",
     heroFactExclusive: "Exclusive use",
     heroFactExclusiveCaption: "You are the only guests",
-    onBooking: "on Booking",
     bookingScoreLabel: "Fabulous",
     ratingStaff: "Hosts",
     ratingComfort: "Comfort",
@@ -327,7 +326,7 @@ export const translations = {
 
     // Reviews
     reviewsTitle: "Le valutazioni degli ospiti",
-    reviewsSubtitle: "Punteggi verificati dalle piattaforme su cui gli ospiti prenotano Villa Maria Pia.",
+    reviewsSubtitle: "Punteggi reali da Google, Airbnb e Booking.com.",
 
     // FAQ
     faqTitle: "Domande Frequenti",
@@ -408,13 +407,13 @@ export const translations = {
     bathroomLabel: "bagno",
     superhost: "Superhost",
     reviewsCountLabel: "recensioni",
-    onAirbnb: "su Airbnb",
     ratingCleanliness: "Pulizia",
     ratingAccuracy: "Precisione",
     ratingCheckIn: "Check-in",
     ratingCommunication: "Comunicazione",
     ratingLocation: "Posizione",
     ratingValue: "Qualità/prezzo",
+    readOnGoogle: "Leggi le recensioni su Google",
     readOnAirbnb: "Leggi le recensioni su Airbnb",
     readOnBooking: "Leggi le recensioni su Booking.com",
     bookDirectTitle: "Prenota diretto, parla con noi",
@@ -431,7 +430,6 @@ export const translations = {
     heroFactGuestsCaption: "Appartamento su due livelli",
     heroFactExclusive: "Uso esclusivo",
     heroFactExclusiveCaption: "Sarete gli unici ospiti",
-    onBooking: "su Booking",
     bookingScoreLabel: "Favoloso",
     ratingStaff: "Accoglienza",
     ratingComfort: "Comfort",

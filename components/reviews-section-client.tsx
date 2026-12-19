@@ -21,7 +21,7 @@ type Platform = {
 
 export function ReviewsSectionClient() {
   const { t, language } = useLanguage()
-  const { airbnb, booking } = SITE_CONFIG.ratings
+  const { google, airbnb, booking } = SITE_CONFIG.ratings
   const format = (value: number) =>
     value.toLocaleString(language === "it" ? "it-IT" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 2 })
 
@@ -61,7 +61,43 @@ export function ReviewsSectionClient() {
           tone="light"
         />
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        {/* Google: one overall score, no category breakdown */}
+        <Reveal className="mt-14">
+          <article className="flex flex-col gap-6 rounded-[2rem] border border-white/10 bg-white/[0.06] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+              <div>
+                <p className="text-sm font-medium uppercase tracking-[0.15em] text-white/60">Google</p>
+                <p className="mt-4 font-serif text-7xl sm:text-8xl font-light leading-none">
+                  {format(google.score)}
+                  <span className="ml-1 text-2xl text-white/50">/5</span>
+                </p>
+              </div>
+              <div className="pb-2">
+                <div className="mb-2 flex gap-1" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <Star key={i} className="h-5 w-5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-sm text-white/70">
+                  {google.count} {t("reviewsCountLabel")}
+                </p>
+              </div>
+            </div>
+            <a
+              href={google.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-accent"
+            >
+              <span className="border-b border-accent/40 pb-0.5 transition-colors group-hover:border-accent">
+                {t("readOnGoogle")}
+              </span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+            </a>
+          </article>
+        </Reveal>
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-2">
           {platforms.map((p, index) => (
             <Reveal key={p.name} delay={index * 120}>
               <article className="flex h-full flex-col rounded-[2rem] border border-white/10 bg-white/[0.06] p-7 sm:p-10">

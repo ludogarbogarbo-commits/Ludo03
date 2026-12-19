@@ -13,6 +13,11 @@ export const SITE_CONFIG = {
 
   // Real platform ratings (checked on the listings, Dec 2026). Update when they change.
   ratings: {
+    google: {
+      url: "https://share.google/H6PF6sPK8eVWz5JQl",
+      score: 4.8,
+      count: 44,
+    },
     airbnb: {
       url: "https://www.airbnb.it/rooms/1315909022175138263",
       score: 4.86,
